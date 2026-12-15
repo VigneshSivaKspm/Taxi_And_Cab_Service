@@ -1,0 +1,167 @@
+/* LEO Cabs — Asphalt & Signal Design Tokens */
+:root {
+  /* Primary Brand Colours */
+  --rovanta-charcoal: #14211F;
+  --rovanta-forest: #21443A;
+  --rovanta-amber: #FFC247;
+  --rovanta-sage: #A9C7B8;
+  --rovanta-midnight: #101917;
+
+  /* Background Surfaces */
+  --rovanta-bg-main: #FFFFFF;
+  --rovanta-bg-ivory: #F8F7F2;
+  --rovanta-bg-sage: #EDF4EF;
+  --rovanta-bg-card: #FFFFFF;
+  --rovanta-bg-dark: #101917;
+  --rovanta-border-light: #DDE5DF;
+
+  /* Typography Colours */
+  --rovanta-text-heading: #14211F;
+  --rovanta-text-body: #52615B;
+  --rovanta-text-secondary: #67766E;
+  --rovanta-text-light: #FFFFFF;
+  --rovanta-text-muted-dark: #B9C8C0;
+  --rovanta-text-btn-primary: #14211F;
+
+  /* Supporting Colours */
+  --rovanta-highlight: #326B55;
+  --rovanta-amber-soft: #FFF3D5;
+  --rovanta-dark-divider: #31413A;
+
+  /* Font Families */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows */
+  --shadow-header: 0 8px 28px -8px rgba(20, 33, 31, 0.08);
+  --shadow-booking: 0 24px 56px -16px rgba(16, 25, 23, 0.14);
+  --shadow-card: 0 12px 32px -12px rgba(20, 33, 31, 0.08);
+  --shadow-card-hover: 0 20px 44px -14px rgba(20, 33, 31, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--rovanta-text-body);
+  background-color: var(--rovanta-bg-main);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--rovanta-text-body);
+  background-color: var(--rovanta-bg-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Prevent sticky header from obscuring anchor targets */
+section[id],
+div[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Skip to content link */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--rovanta-amber);
+  color: var(--rovanta-charcoal);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  left: 12px;
+  top: 12px;
+  outline: 3px solid var(--rovanta-charcoal);
+  outline-offset: 2px;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--rovanta-amber);
+  outline-offset: 2px;
+}
+
+/* Container & Section Spacing Utilities */
+.rovanta-container {
+  width: 100%;
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .rovanta-container {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rovanta-container {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+}
+
+.rovanta-section {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 768px) {
+  .rovanta-section {
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rovanta-section {
+    padding-top: 108px;
+    padding-bottom: 108px;
+  }
+}
+
+/* Typography Scale helpers */
+.hero-headline {
+  font-size: clamp(2.5rem, 5.2vw, 5.25rem);
+  line-height: 1.03;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.section-heading {
+  font-size: clamp(1.875rem, 3.2vw, 3.25rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.secondary-heading {
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+}

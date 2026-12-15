@@ -1,0 +1,99 @@
+/* Independent Developer Branding Stylesheet — Legendary One
+ * Strictly isolated from the LEO Cabs client colour palette.
+ */
+:root {
+  --legendary-one-gradient: linear-gradient(
+    90deg,
+    #0066E6 0%,
+    #22C8F4 28%,
+    #65D6B1 55%,
+    #91D66A 78%,
+    #C9EE48 100%
+  );
+}
+
+.legendary-credit-row {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 18px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #0B1211;
+}
+
+.legendary-credit-text {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif;
+  font-size: clamp(12.5px, 3.6vw, 14px);
+  line-height: 1.4;
+  font-weight: 500;
+  color: #D2DDD7;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.legendary-credit-link {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: none;
+  color: #65D6B1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .legendary-credit-link {
+    background-image: var(--legendary-one-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.legendary-credit-link::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 1.5px;
+  background-image: var(--legendary-one-gradient);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.legendary-credit-link:hover::after {
+  opacity: 0.95;
+  transform: scaleX(1);
+}
+
+.legendary-credit-link:focus-visible {
+  outline: 2px solid #22C8F4;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .legendary-credit-row {
+    border-top: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  .legendary-credit-text {
+    color: CanvasText;
+  }
+
+  .legendary-credit-link {
+    background-image: none;
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: LinkText;
+    color: LinkText;
+    text-decoration: underline;
+  }
+}

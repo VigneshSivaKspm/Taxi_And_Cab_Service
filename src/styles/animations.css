@@ -1,0 +1,91 @@
+/* Micro-interactions and AOS safety fallbacks */
+
+/* Navigation hover underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background-color: #FFC247;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 2px;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Smooth FAQ accordion panel */
+.faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-answer-wrapper.is-open {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+/* Subtle dashed highway line */
+.route-dash-line {
+  background-image: repeating-linear-gradient(
+    to right,
+    #FFC247 0,
+    #FFC247 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  height: 2px;
+}
+
+.route-dash-line-vertical {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #FFC247 0,
+    #FFC247 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  width: 2px;
+}
+
+/* Subtle card image zoom */
+.automotive-image-zoom {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .automotive-image-zoom {
+  transform: scale(1.045);
+}
+
+/* Reduced motion & AOS fail-safe */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .automotive-image-zoom,
+  .nav-link-underline::after,
+  .faq-answer-wrapper {
+    transition: none !important;
+  }
+}
